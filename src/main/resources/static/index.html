@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Retro Chat 2000</title>
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="/css/main.css?v=8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js" defer></script>
+    <script src="/js/main.js?v=8" defer></script>
+</head>
+<body class="bg-tile">
+
+    <div class="retro-wrap">
+        <div class="retro-titlebar">
+            <marquee behavior="scroll" direction="left" scrollamount="4">Welcome to Chat Labs! • Powered by WebSocket •</marquee>
+            <div class="skin-switcher">
+                <label for="bgSelect">Theme:</label>
+                <select id="bgSelect">
+                    <option value="bg-tile" selected>Blue Tiles</option>
+                    <option value="bg-xp-luna">Windows XP (Luna)</option>
+                    <option value="bg-msn">MSN Messenger</option>
+                    <option value="bg-neon-grid">Neon Grid</option>
+                    <option value="bg-win98">Windows 98 Teal</option>
+                </select>
+            </div>
+        </div>
+
+        <table class="retro-shell" cellspacing="0" cellpadding="0" border="0">
+            <tr>
+                <td colspan="2" class="banner">
+                    <h1> Chat Labs <span class="badge">v0.1</span></h1>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="sep"></td>
+            </tr>
+
+            <!-- Login panel -->
+            <tr id="username-page">
+                <td class="panel" colspan="2">
+                    <table class="form-table">
+                        <tr><td class="label">Nickname:</td><td><input id="nickname" type="text" autocomplete="off" placeholder="Enter your nickname"></td></tr>
+                        <tr><td></td><td>
+                            <form id="usernameForm"><button type="submit" class="retro-btn">Enter Chatroom</button></form>
+                        </td></tr>
+                    </table>
+                </td>
+            </tr>
+
+            <!-- Chat panel -->
+            <tr id="chat-page" class="hidden">
+                <td class="left-col">
+                    <div class="panel-left">
+                        <div class="left-head">Online Users</div>
+                        <ul id="connectedUsers" class="retro-list"></ul>
+                        <div class="left-foot">
+                            <span id="connected-user-fullname"></span>
+                            <a id="logout" href="javascript:void(0)" class="retro-link">Logout</a>
+                        </div>
+                    </div>
+                </td>
+                <td class="right-col">
+                    <div class="panel-right">
+                        <div id="chat-messages" class="messages retro-scroll"></div>
+                        <form id="messageForm" name="messageForm" class="hidden compose">
+                            <input autocomplete="off" type="text" id="message" placeholder="Type your message here...">
+                            <button class="retro-btn" type="submit">Send</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="footer">© 2005-2014 Chat Labs</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
