@@ -76,7 +76,7 @@ function onUserClick(e) {
     [...document.querySelectorAll('.user-item')].forEach(x => x.classList.remove('active'));
     li.classList.add('active');
     peerId = li.id;
-    // reset badge
+
     const badge = li.querySelector('.nbr-msg');
     if (badge) { badge.textContent = '0'; badge.classList.add('hidden'); }
 
